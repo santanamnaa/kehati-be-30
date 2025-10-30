@@ -1,0 +1,24 @@
+{
+  "build": {
+    "builder": "NIXPACKS"
+  },
+  "deploy": {
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 10
+  },
+  "services": {
+    "backend": {
+      "source": ".",
+      "buildCommand": "pip install -r requirements.txt",
+      "startCommand": "gunicorn main:app -w 4 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:$PORT",
+      "healthcheckPath": "/healthz/",
+      "environment": {
+        "PYTHON_VERSION": "3.10",
+        "SECRET_KEY": "tamankehati-super-secret-key-2024-production",
+        "CORS_ORIGINS": "*",
+        "ENVIRONMENT": "production",
+        "DEBUG": "false"
+      }
+    }
+  }
+}
